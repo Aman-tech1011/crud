@@ -1,21 +1,43 @@
-package in.strikes.crud.service;
 
+package in.strikes.crud.service;
 
 import in.strikes.crud.entity.Student;
 import in.strikes.crud.repository.StudentRepository;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class SudentService {
-    private StudentRepository studentRepository;
 
-    SudentService(StudentRepository studentRepository){
-        this.studentRepository=studentRepository;
+    private final StudentRepository studentRepository;
+
+    // Constructor Injection
+    public SudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
     }
-    public Student createStudent(Student studentReq){
-        // business logic
-        Student studentResp=studentRepository.save(studentReq);
+    // create
+    public Student createStudent(Student studentReq) {
+
+        Student studentResp = studentRepository.save(studentReq);
+
         return studentResp;
+    }
+// get by Id
+    public Student getStudent(Long id) {
+
+        Optional<Student> studentResp =
+                studentRepository.findById(id);
+
+        if(studentResp.isPresent()){
+            return studentResp.get();
+        }
+        return null;
+    }
+    // get All Student
+    public List<Student> getAllStudent(){
+        List<Student> studentList=studentRepository.findAll();
+        return studentList;
     }
 }
