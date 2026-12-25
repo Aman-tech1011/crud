@@ -40,4 +40,18 @@ public class SudentService {
         List<Student> studentList=studentRepository.findAll();
         return studentList;
     }
+    // update
+    public Student updateStudent(Long id,Student studentReq){
+        Optional<Student> existingStudent = studentRepository.findById(id);
+        if(existingStudent.isEmpty()){
+            return null;
+        }
+        Student studentToSave=existingStudent.get();
+        studentToSave.setName(studentReq.getName());
+        studentToSave.setRoll_no(studentReq.getRoll_no());
+        studentToSave.setEmail(studentReq.getEmail());
+        studentToSave.setAge(studentReq.getAge());
+
+        return  studentRepository.save(studentToSave);
+    }
 }
